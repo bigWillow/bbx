@@ -1,0 +1,65 @@
+{
+  "id": "2275192",
+  "name": "百宝箱",
+  "font_family": "iconfont",
+  "css_prefix_text": "bbx-icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "13838937",
+      "name": "百宝箱",
+      "font_class": "baibaoxiang",
+      "unicode": "e613",
+      "unicode_decimal": 58899
+    },
+    {
+      "icon_id": "9097472",
+      "name": "三角下标（正方形）",
+      "font_class": "arr-left",
+      "unicode": "e649",
+      "unicode_decimal": 58953
+    },
+    {
+      "icon_id": "9772855",
+      "name": "三角下标（正方形）",
+      "font_class": "arr-right",
+      "unicode": "e601",
+      "unicode_decimal": 58881
+    },
+    {
+      "icon_id": "3025064",
+      "name": "必应 ",
+      "font_class": "biying",
+      "unicode": "e8c9",
+      "unicode_decimal": 59593
+    },
+    {
+      "icon_id": "8904345",
+      "name": "搜狗",
+      "font_class": "sougou",
+      "unicode": "e684",
+      "unicode_decimal": 59012
+    },
+    {
+      "icon_id": "10070462",
+      "name": "搜索--1",
+      "font_class": "search",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "15307312",
+      "name": "百度",
+      "font_class": "baidu",
+      "unicode": "e63f",
+      "unicode_decimal": 58943
+    },
+    {
+      "icon_id": "17297496",
+      "name": "相机",
+      "font_class": "xiangji",
+      "unicode": "e61b",
+      "unicode_decimal": 58907
+    }
+  ]
+}

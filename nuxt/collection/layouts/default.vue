@@ -1,8 +1,12 @@
+
 <template>
   <div>
     <Nuxt />
   </div>
 </template>
+
+
+
 
 <style>
 html {
@@ -58,5 +62,13 @@ html {
 .button--grey:hover {
   color: #fff;
   background-color: #35495e;
+}
+
+#components-layout-demo-fixed .logo {
+  width: 120px;
+  height: 31px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 16px 24px 16px 0;
+  float: left;
 }
 </style>
