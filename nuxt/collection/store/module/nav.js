@@ -1,0 +1,175 @@
+export default {
+  namespaced: true,
+  state: {
+    navList: [
+      {
+        name: "实用",
+        data: [
+          {
+            name: "翻译",
+            data: [
+              {
+                name: "百度翻译",
+                icon: { font: "bbx-icon-baidufanyi", image: "" },
+                href: "https://fanyi.baidu.com/translate"
+              },
+              {
+                name: "腾讯翻译",
+                icon: { font: "bbx-icon-tencent", image: "" },
+                href: "https://fanyi.qq.com/"
+              },
+              {
+                name: "谷歌翻译",
+                icon: { font: "bbx-icon-googlefanyi", image: "" },
+                href: "https://translate.google.cn/"
+              },
+              {
+                name: "有道翻译",
+                icon: { font: "bbx-icon-youdaofanyi", image: "" },
+                href: "http://fanyi.youdao.com/"
+              }
+            ]
+          },
+          {
+            name: "地图",
+            data: [
+              {
+                name: "百度地图",
+                icon: { font: "bbx-icon-baiduditu", image: "" },
+                href: "https://map.baidu.com/"
+              },
+              {
+                name: "高德地图",
+                icon: { font: "bbx-icon-gaodeditu", image: "" },
+                href: "https://ditu.amap.com/"
+              },
+              {
+                name: "搜狗地图",
+                icon: { font: "bbx-icon-sougouditu", image: "" },
+                href: "http://map.sogou.com/"
+              }
+            ]
+          }
+        ]
+      },
+      { name: "视频", data: [
+        {
+          name:"在线视频",
+          data:[
+            {
+              name: "爱奇艺",
+              icon: { font: "bbx-icon-aiqiyi", image: "" },
+              href: "https://www.iqiyi.com/"
+            },
+            {
+              name: "腾讯视频",
+              icon: { font: "bbx-icon-tengxunshipin", image: "" },
+              href: "https://v.qq.com/"
+            },
+            {
+              name: "优酷视频",
+              icon: { font: "bbx-icon-youku", image: "" },
+              href: "https://www.youku.com/"
+            },
+          ]
+        }
+      ] },
+      { name: "工具", data: [] },
+      { name: "前端", data: [
+        {
+          name:"VUE",
+          data:[
+            {
+              name: "VUE",
+              icon: { font: "bbx-icon-Vue", image: "" },
+              href: "https://cn.vuejs.org/"
+            },
+            {
+              name: "VUE3.0",
+              icon: { font: "bbx-icon-Vue", image: "" },
+              href: "https://v3.vuejs.org/"
+            },
+            {
+              name: "nuxt",
+              icon: { font: "bbx-icon-nuxt", image: "" },
+              href: "https://www.nuxtjs.cn/"
+            },
+            {
+              name: "Iview ui",
+              icon: { font: "bbx-icon-iview", image: "" },
+              href: "https://www.iviewui.com/"
+            },
+            {
+              name: "Element ui",
+              icon: { font: "bbx-icon-element", image: "" },
+              href: "https://element.eleme.cn/"
+            },
+            {
+              name: "Vuetify ui",
+              icon: { font: "bbx-icon-vuetifyjs", image: "" },
+              href: "https://dev.vuetifyjs.com/"
+            },
+            {
+              name: "Quasar ui",
+              icon: { font: "bbx-icon-quasar", image: "" },
+              href: "https://quasar.dev/"
+            },
+            {
+              name: "Ant ui",
+              icon: { font: "bbx-icon-antd", image: "" },
+              href: "https://www.antdv.com/"
+            },
+            {
+              name: "Vant ui",
+              icon: { font: "bbx-icon-vant", image: "" },
+              href: "https://youzan.github.io/vant/"
+            },
+          ]
+        },
+        {
+          name:"图标",
+          data:[
+            {
+              name: "Iconfont",
+              icon: { font: "bbx-icon-iconfont", image: "" },
+              href: "https://www.iconfont.cn/"
+            },
+            {
+              name: "Fontawesome",
+              icon: { font: "bbx-icon-font-awesome", image: "" },
+              href: "https://fontawesome.dashgame.com/"
+            },
+            {
+              name: "Material",
+              icon: { font: "bbx-icon-material-design", image: "" },
+              href: "https://pictogrammers.github.io/@mdi/font/4.9.95/"
+            },
+          ]
+        }
+      ] },
+      { name: "收藏", data: [] }
+    ],
+    navActive: ""
+  },
+  getters: {},
+  mutations: {
+    setNavActive(state, newData) {
+      state.navActive = newData;
+    },
+    setNavList(state, newData) {
+      state.navList = newData;
+    },
+    getNavListData(state, newData) {
+      return state.navList;
+    }
+  },
+  actions: {
+    getNavList({ commit }) {
+      axios.post("apis/tmenu/getTreeNode", {}).then(res => {
+        if (res.status === 200) {
+          commit("setNavList", res.data.result);
+        }
+      });
+    }
+  }
+};

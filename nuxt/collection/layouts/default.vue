@@ -1,13 +1,23 @@
 
 <template>
-  <div>
+  <div class="bbx-box">
+    <Header/>
     <Nuxt />
   </div>
 </template>
 
 
 
+<script>
+import Header from "./header/header";
 
+
+export default {
+  components: {
+    Header
+  },
+}
+</script>
 <style>
 html {
   font-family:
@@ -26,6 +36,15 @@ html {
   -moz-osx-font-smoothing: grayscale;
   -webkit-font-smoothing: antialiased;
   box-sizing: border-box;
+}
+
+.bbx-box{
+  position: absolute;
+  left: 0px;
+  top: 0px;
+  width: 100%;
+  height: 100%;  
+  overflow: hidden;
 }
 
 *,
