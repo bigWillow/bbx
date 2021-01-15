@@ -9,11 +9,12 @@
         class="bbx-app-grid"
         :options="{ scrollbars: { autoHide: 'leave' } }" 
     >
-        <template v-if="navData.data.length">
+        <template v-if="navData.data">
             <app-group v-for="(item,index) in navData.data" :key="index" :app-group-data="item"></app-group>
         </template>
     </overlay-scrollbars>
 </template>
+
 
 <script>
 import AppGroup from './components/appGroup'

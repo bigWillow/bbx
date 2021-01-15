@@ -29,16 +29,16 @@ export default {
 
 <style scoped>
 .bbx-header {
-  padding: 5px 12px;
-  background-color: #1fc8db;
-  background-image: linear-gradient(141deg,#7bdfb3 0%, #1fc8db 51%,#2cb5e8 75%);
+  padding: 3px 8px;
+  background-color: #1fc8db50;
+  background-image: linear-gradient(141deg,#7bdfb460 0%, #1fc8db60 51%,#2cb5e860 75%);
   box-shadow:4px 6px 10px rgba(4,3,7,0.40), inset 0px -15px 20px -15px rgba(0,0,0,0.4), inset 0px 15px 20px 15px rgba(255,255,255,0.4)
 }
 .bbx-header-logo-box {
   display: inline-block;
   width: 100%;
   text-align: center;
-  padding-bottom: 8px;
+  padding-bottom: 2px;
   
 }
 @media (min-width: 768px) {
@@ -47,6 +47,7 @@ export default {
     display: inline-block;
     width: auto;
     text-align: left;
+    padding-bottom: 8px;
   }
 }
 .bbx-header-logo {

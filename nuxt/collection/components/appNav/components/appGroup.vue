@@ -1,12 +1,21 @@
 <template>
-    <div>
+  <transition
+    name="custom-classes-transition"
+    enter-active-class="animate__animated animate__fadeInDownBig"
+    leave-active-class="animate__animated animate__zoomOut"
+    appear
+  >
+    <div class="bbx-app-group-box">
         <div class="bbx-app-group-heard">
             {{appGroupData.name}}
         </div>
-        <div class="bbx-app-group-body">
-            <app-card v-for="(item,index) in appGroupData.data" :key="index" :app-card-data="item"></app-card>
+        <div class="bbx-app-group-body" >
+            <template v-if="appGroupData.data">
+                <app-card v-for="(item,index) in appGroupData.data" :key="index" :app-card-data="item"></app-card>
+            </template>
         </div>
     </div>
+  </transition>
 </template>
 
 <script>
@@ -32,25 +41,24 @@
 
 <style scoped>
     .bbx-app-group-heard{
-        height: 32px;
-        line-height: 32px;
-        border-bottom: 1px solid #fff;
+        height: 28px;
+        line-height: 28px;
+        border-bottom: 1px solid rgba(255,255,255,0.5);
         font-size: 14px;
     }
     .bbx-app-group-body{
-        padding: 8px;
+        padding: 5px;
     }
 
     
 @media (min-width: 768px) {
     .bbx-app-group-heard{
         font-size: 16px;    
-        height: 38px;
-        line-height: 38px;
-        border-bottom: 1px solid #fff;
+        height: 32px;
+        line-height: 32px;
     }
     .bbx-app-group-body{
-        padding: 20px;
+        padding: 10px;
     }
 }
 </style>

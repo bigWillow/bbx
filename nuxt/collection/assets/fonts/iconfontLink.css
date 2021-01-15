@@ -1,0 +1,9 @@
+@font-face {
+    font-family: 'iconfont';  /* project id 2275192 */
+    src: url('//at.alicdn.com/t/font_2275192_dg98ghvkpc.eot');
+    src: url('//at.alicdn.com/t/font_2275192_dg98ghvkpc.eot?#iefix') format('embedded-opentype'),
+    url('//at.alicdn.com/t/font_2275192_dg98ghvkpc.woff2') format('woff2'),
+    url('//at.alicdn.com/t/font_2275192_dg98ghvkpc.woff') format('woff'),
+    url('//at.alicdn.com/t/font_2275192_dg98ghvkpc.ttf') format('truetype'),
+    url('//at.alicdn.com/t/font_2275192_dg98ghvkpc.svg#iconfont') format('svg');
+  }

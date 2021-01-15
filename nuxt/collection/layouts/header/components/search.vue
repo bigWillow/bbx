@@ -5,7 +5,7 @@
         <div class="bbx-search-option-box">
           <dl class="bbx-search-option" @mouseleave="handleUnExpansion" @mouseenter="handleHover">
             <dt>
-              <bbx-icon :icon-name="searchActive.icon" icon-type="symbol" @click="handleSelectExpansion"></bbx-icon>
+              <bbx-icon :icon-name="searchActive.icon" icon-type="symbol" @click.native.stop="handleSelectExpansion"></bbx-icon>
             </dt>
             <transition
               name="fade"
@@ -52,7 +52,7 @@
             @keyup.enter="handleSearch"
             class="bbx-search-input"
           />
-          <bbx-icon icon-name="bbx-icon-xiangji" ></bbx-icon>
+          <!-- <bbx-icon icon-name="bbx-icon-xiangji" ></bbx-icon> -->
         </div>
       </div>
       <div class="bbx-search-btn-box">
@@ -101,7 +101,7 @@ export default {
   },
   head: {
     script: [
-      { src:"https://cdnjs.cloudflare.com/ajax/libs/velocity/1.2.3/velocity.min.js",async: true,defer: true,},
+      { src:"https://cdnjs.cloudflare.com/ajax/libs/velocity/1.2.3/velocity.min.js",async: false,defer: true,},
     ],
   },
   methods: {
@@ -109,25 +109,17 @@ export default {
         this.isHover = true;
     },
     handleSearchFocus() {
+      this.isExpansion = false;
       this.searchFocus = true;
     },
     handleSearchBlur() {
       this.searchFocus = false;
     },
     handleSelectExpansion(event) {
-     console.log(111111111)
       this.isExpansion = !this.isExpansion;
       this.isHover = true
     },
     handleUnExpansion() {
-    //   setTimeout(() => {
-        
-    //   }, 800);
-    //   if(!this.isHover && !this.isExpansion){
-    //       this.isHover = false
-    //   }
-    //   this.isExpansion = false;
-        console.log(this.isHover,this.isExpansion)
         if(this.isHover && !this.isExpansion){
             this.isHover = false
         }
@@ -208,7 +200,7 @@ $mdSW-active: rotateX(60deg) translateZ(-24px);
   width: 100%;
   padding: 8px;
   border-radius: 80px;
-  border: solid 1px #635571;
+  border: solid 1px #63557160;
   position: relative; /* height: 60px;  */
   box-sizing: border-box;
   overflow: hidden;
@@ -222,17 +214,17 @@ $mdSW-active: rotateX(60deg) translateZ(-24px);
     inset 0px -15px 20px -15px rgba(0, 0, 0, 0.4),
     inset 0px 15px 20px 15px rgba(255, 255, 255, 0.4);
 }
-.bbx-search-box::after {
-  position: absolute;
-  width: 100%;
-  content: " ";
-  height: 8px;
-  background: rgba(255, 255, 255, 0.4);
-  top: -3px;
-  left: 0;
-  border-radius: 50%;
-  box-shadow: 0px 50px 158px rgba(255, 255, 255, 0.5);
-}
+// .bbx-search-box::after {
+//   position: absolute;
+//   width: 100%;
+//   content: " ";
+//   height: 8px;
+//   background: rgba(255, 255, 255, 0.4);
+//   top: -3px;
+//   left: 0;
+//   border-radius: 50%;
+//   box-shadow: 0px 50px 158px rgba(255, 255, 255, 0.5);
+// }
 body {
   background: #d3d3db;
 }
@@ -276,7 +268,7 @@ body {
   vertical-align: middle;
   height: 100%;
   border-radius: 40px;
-  border: solid 1px #9a94b3;
+  border: solid 1px #9a94b360;
   width: 100%;
   padding: 0 10px;
   background: rgba(255, 255, 255, 0.5);
@@ -306,7 +298,7 @@ body {
 }
 .search-focus {
   border-color: #1fc8db;
-  caret-color: #1fc8db;
+  caret-color: darkviolet;
 }
 .bbx-search-btn-box {
   display: inline-block;
@@ -333,6 +325,7 @@ body {
   );
   color: #fff;
   cursor: pointer;
+  -webkit-tap-highlight-color:rgba(0,0,0,0);
 }
 .bbx-search-btn::before {
   content: "";
