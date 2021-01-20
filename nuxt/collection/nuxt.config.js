@@ -16,10 +16,11 @@ export default {
     ],
     link: [
       { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-      // { rel: 'stylesheet', type: 'text/css', href: '//at.alicdn.com/t/font_2275192_dg98ghvkpc.css' }
+      // { rel: 'stylesheet', type: 'text/css', href: '//unpkg.com/view-design/dist/styles/iview.css' }
     ],
     script: [
-      { src: 'https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js' },
+      { src: '//cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js' },
+      // { src: '//cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.slim.min.js' },
       // { src: '//at.alicdn.com/t/font_2275192_dg98ghvkpc.js' },
     ]
   },
@@ -38,6 +39,7 @@ export default {
   plugins: [
     // '@/plugins/antd-ui'
     // { src: '~assets/fonts/iconfont.js',ssr:false },
+   '@/plugins/iview-ui',
    '@/plugins/svg-icon',
    '@/plugins/vue-awesome-swiper',
    '@/plugins/overlayscrollbars',

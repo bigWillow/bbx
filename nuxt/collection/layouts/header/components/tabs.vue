@@ -16,6 +16,8 @@
                 >
                     <a
                     href="javascript:void(0)"
+                    v-mafocus
+                    :key="index"
                     :class="navActive == index ? 'active' : ''"
                     :data-hover="item.name"
                     ><span>{{ item.name }}</span></a
@@ -38,6 +40,19 @@ export default {
   },
   mounted() {
     // this.tabsList = this.$store.state.nav.navList;
+  },
+  directives: {
+    'mafocus' (el, binding, vnode) {
+        let _this = vnode.context
+        el.onfocus =  ()=> {
+            // el.click();
+            _this.$store.state.nav.navActive = vnode.key
+        }
+        el.onblur = ()=> {}
+        if(el.className){
+            el.focus();
+        }
+    }
   },
   methods: {
     handleTabs(index) {
@@ -136,6 +151,8 @@ export default {
   box-shadow: inset 0px 2px 15px -5px rgba(0, 0, 0, 0.4),
     inset 0px 3px 15px 5px rgba(255, 255, 255, 0.4);
 }
+
+
 
 .bbx-tabs-item a::before {
   position: absolute;

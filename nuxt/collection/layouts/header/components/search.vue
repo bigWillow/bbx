@@ -96,6 +96,11 @@ export default {
           icon: "bbx-icon-biying",
           url: "https://cn.bing.com/search?q=",
         },
+        {
+          name: "github",
+          icon: "bbx-icon-gitHub",
+          url: "https://github.com/search?q=",
+        },
       ],
     };
   },
@@ -138,7 +143,7 @@ export default {
       $.Velocity(el, { width: 0, opacity: 0 }, { duration: 0 });
       $.Velocity(
         el,
-        { width: 50, opacity: 1 },
+        { width: (this.searchOption.length - 1) * 25, opacity: 1 },
         { duration: 500, complete: done }
       ).then(()=>{
           that.isTriangleChange = true;

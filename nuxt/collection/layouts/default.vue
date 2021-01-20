@@ -62,6 +62,8 @@ export default {
     },
     /* 创建在线依赖代码 */
     createDom(data){
+      if(!data.enable){ return}
+      
       // 创建引入css
       if(data.type === 'link'){
         const _link = document.createElement('link');
@@ -162,7 +164,8 @@ html {
   box-sizing: border-box;
   margin: 0;
 }
-
+a{text-decoration: none;}
+a:focus{outline: none;}
 .button--green {
   display: inline-block;
   border-radius: 4px;
