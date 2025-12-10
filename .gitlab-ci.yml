@@ -1,22 +1,38 @@
 # .gitlab-ci.yml
-image: node:14-alpine  # 使用兼容的 Node 14
+# 使用 Node 14 的基础镜像（buster 基于 Debian 10，支持 Python 2）
+image: node:14-buster-slim
 
-before_script:
-  - apk add --no-cache python2 make g++  # Node 14 需要 Python 2
-  - npm config set registry https://registry.npmmirror.com/
-  - npm cache clean --force
+# 或者使用 Node 16 + Python 3（如果您的项目能在 Node 16 上运行）
+# image: node:16-buster-slim
 
 pages:
   stage: deploy
+  before_script:
+    # 更新系统包并安装编译依赖
+    - apt-get update
+    - apt-get install -y --no-install-recommends python2 make g++ gcc
+    # 如果没有 python2 包，尝试安装 python-is-python2 链接
+    - ln -sf /usr2 /usr/bin/python 2>/dev/null || true
+    - ln -sf /usr/bin/python3 /usr/bin/python 2>/dev/null || true
+    # 检查 Python 版本
+    - python --version 2>&1 || python3 --version
+    - echo "设置 npm 镜像..."
+    - npm config set registry https://registry.npmmirror.com/
+    - npm cache clean --force
   script:
-    - npm install
+    - echo "安装依赖..."
+    - npm install --no-optional
+    - echo "构建项目..."
     - npm run build
+    - echo "生成静态文件..."
     - npm run generate
+    - echo "准备部署目录..."
     - mkdir -p public
     - cp -r dist/* public/
     - touch public/.nojekyll
-  artifacts:
-    paths:
+    - echo "验证生成的文件..."
+    - ls -la public/
+  paths:
       - public
   only:
     - main
