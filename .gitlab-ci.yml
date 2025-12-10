@@ -31,7 +31,6 @@ install_dependencies:
     expire_in: 1 week
   only:
     - main
-    - develop
   tags:
     - docker
 
@@ -43,7 +42,6 @@ lint_code:
     - npm run lint || echo "lint 失败，继续构建"
   only:
     - main
-    - develop
   allow_failure: true
   tags:
     - docker
@@ -52,7 +50,8 @@ lint_code:
 build_project:
   stage: build
   variables:
-    NODE_ENV: "  script:
+    NODE_ENV: "production"
+  script:
     - echo "开始构建项目..."
     - npm run build
     - echo "构建完成"
@@ -71,7 +70,8 @@ build_project:
 # 生成静态文件
 generate_static:
   stage: build
-     NODE_ENV: "production"
+  variables:
+    NODE_ENV: "production"
   script:
     - echo "生成静态文件..."
     - npm run generate
@@ -88,10 +88,10 @@ generate_static:
     expire_in: 1 week
   only:
     - main
-  dependencies:
-    - install_dependencies
   tags:
     - docker
+  dependencies:
+    - install_dependencies
 
 # 部署到 GitLab Pages
 pages:
@@ -110,44 +110,20 @@ pages:
     # 添加 .nojekyll 文件（防止 Jekyll 处理）
     - touch public/.nojekyll
     
-    # 创建 _headers 文件解决 CORS
+    # 创建 _文件解决 CORS
     - echo "/*" > public/_headers
     - echo "  Access-Control-Allow-Origin: *" >> public/_headers
     - echo "  Access-Control-Allow-Methods: GET, OPTIONS" >> public/_headers
     - echo "  Cache-Control: public, max-age=86400" >> public/_headers
     
-    # 创建 _ 文件
-    - echo "# 重定向规则" > public/_redirects
-    - echo "/api/* https://api.yourdomain.com/:splat 200" >> public/_redirects
-    
     - echo "部署文件准备完成"
-    
   artifacts:
     paths:
       - public
     expire_in: 30 days
   only:
     - main
-  dependencies:
-    - generate_static
   tags:
     - docker
-
-# 部署到服务器（可选）
-deploy_to_server:
-  stage: deploy
-  before_script:
-    - 'which ssh-agent || ( apt-get update -y && apt-get install openssh-client -y )'
-    - eval $(ssh-agent -s)
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
-    - mkdir -p ~/.ssh
-    - chmod 700 ~/.ssh - ssh-keyscan -H "$SERVER_IP" >> ~/.ssh/known_hosts
-  script:
-    - echo "部署到服务器..."
-    - rsync -avz --delete dist/ $SERVER_USER@$SERVER_IP:/var/www/projectPortfolio/
-    - echo "部署完成"
-  only:
-    - main
-  when: manual
   dependencies:
-    -atic
+    - generate_static
