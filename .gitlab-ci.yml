@@ -32,7 +32,8 @@ pages:
     - touch public/.nojekyll
     - echo "验证生成的文件..."
     - ls -la public/
-  paths:
+artifacts:
+    paths:
       - public
-  only:
+    only:
     - main
