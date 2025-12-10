@@ -1,9 +1,12 @@
 # .gitlab-ci.yml
-image: node:16.20.2-alpine3.18  # 使用更稳定的 Node 16 版本
+image: node:16.20.2-alpine3.18
 
 pages:
   stage: deploy
   before_script:
+    - echo "设置 npm 镜像..."
+    - npm config set registry https://registry.npmjs.org/
+    - npm config set strict-ssl false  # 临时禁用 SSL 验证
     - echo "清理 npm 缓存..."
     - npm cache clean --force
   script:
@@ -13,10 +16,10 @@ pages:
     - npm run build
     - echo "生成静态文件..."
     - npm run generate
-    - echo "准备部署文件..."
+    - echo "准备部署目录..."
     - mkdir -p public
     - cp -r dist/* public/
-    - touch public/.nojekyll
+    - touch public/.nojek
   artifacts:
     paths:
       - public
