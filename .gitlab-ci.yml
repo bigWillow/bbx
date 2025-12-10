@@ -1,16 +1,23 @@
-image: node:18-alpine
+# .gitlab-ci.yml
+image: node:16.20.2-alpine3.18  # 使用更稳定的 Node 16 版本
 
 pages:
   stage: deploy
-  cache:
-    paths:
-      - node_modules/
+  before_script:
+    - echo "当前 Node 版本: $(node --version)"
+    - echo "当前 npm 版本: $(npm --version)"
+    - echo "清理 npm 缓存..."
+    - npm cache clean --force
   script:
-    - npm ci
+    - echo "安装依赖..."
+    - npm install --no-optional
+    - echo "构建项目..."
     - npm run build
+    - echo "生成静态文件..."
     - npm run generate
+    - echo "准备部署文件..."
     - mkdir -p public
-    - mv dist/* public/
+    - cp -r dist/* public/
     - touch public/.nojekyll
   artifacts:
     paths:
