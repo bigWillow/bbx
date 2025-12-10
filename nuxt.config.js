@@ -1,12 +1,21 @@
 export default {
-  // Global page headers (https://go.nuxtjs.dev/config-head)
+  // GitLab Pages 部署相关配置
+  target: 'static', // 静态站点模式
+  
+  // 路由基础路径配置
+  router: {
+    base: process.env.NODE_ENV === 'production' ? '/projectPortfolio/' : '/',
+    trailingSlash: true, // 添加尾部斜杠，避免路径问题
+  },
+  
+  // 全局页面头部
   head: {
     title: '百宝箱',
     meta: [
       { charset: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { hid: 'description', name: 'description', content: '百宝箱，这一个页面收集宝箱' },
-      { hid: 'keywords', name: 'keywords', content: '百宝箱，一丝心情，bigWillow,szx36962' },
+      { hid: 'keywords', name: 'keywords', content: '百宝箱，一丝心情，bigWill,szx36962' },
       { hid: 'robots', name: 'robots', content: 'all' },
       { hid: 'author', name: 'author', content: 'szx36962@163.com' },
       { name: 'apple-mobile-web-app-capable', content: 'yes' },
@@ -15,64 +24,80 @@ export default {
       { name: '360-fullscreen', content: 'true' },
     ],
     link: [
-      { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-      // { rel: 'stylesheet', type: 'text/css', href: '//unpkg.com/view-design/dist/styles/iview.css' }
+      { 
+        rel: 'icon', 
+        type: 'image/x-icon', 
+        href: process.env.NODE_ENV === 'production' ? '/projectPortfolio/favicon.ico' : '/favicon.ico' 
+      },
     ],
     script: [
       { src: '//cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js' },
-      // { src: '//cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.slim.min.js' },
-      // { src: '//at.alicdn.com/t/font_2275192_dg98ghvkpc.js' },
-    ]
+    ],
+    
+    // 添加 GitLab Pages 兼容的 meta
+    __dangerouslyDisableSanitizers: ['script'],
   },
 
-  // Global CSS (https://go.nuxtjs.dev/config-css)
+  // 全局 CSS
   css: [
-
-    // 'ant-design-vue/dist/antd.css',
-    // '~/assets/fonts/iconfont.css',
-    // '~/assets/fonts/iconfontLink.css',
     '~/assets/css/main.css'
   ],
 
-
-  // Plugins to run before rendering page (https://go.nuxtjs.dev/config-plugins)
+  // 插件
   plugins: [
-    // '@/plugins/antd-ui'
-    // { src: '~assets/fonts/iconfont.js',ssr:false },
-   '@/plugins/iview-ui',
-   '@/plugins/svg-icon',
-   '@/plugins/vue-awesome-swiper',
-   '@/plugins/overlayscrollbars',
-   '@/plugins/leantodoApi',
-  //  { src: '~assets/js/leantodoApi',ssr:false },
-  //  { src: '@/plugins/vue-awesome-swiper', mode: 'client' },
-
+    '@/plugins/iview-ui',
+    '@/plugins/svg-icon',
+    '@/plugins/vue-awesome-swiper',
+    '@/plugins/overlayscrollbars',
+    '@/plugins/leantodoApi',
   ],
 
-  // Auto import components (https://go.nuxtjs.dev/config-components)
+  // 自动导入组件
   components: true,
 
-  // Modules for dev and build (recommended) (https://go.nuxtjs.dev/config-modules)
-  buildModules: [
-  ],
+  // 构建模块
+  buildModules: [],
 
-  // Modules (https://go.nuxtjs.dev/config-modules)
+  // 模块
   modules: [
-    // https://go.nuxtjs.dev/axios
     '@nuxtjs/axios',
-    // https://go.nuxtjs.dev/pwa
     '@nuxtjs/pwa',
-    // https://go.nuxtjs.dev/content
     '@nuxt/content',
   ],
 
-  // Axios module configuration (https://go.nuxtjs.dev/config-axios)
-  axios: {},
+  // Axios 配置
+  axios: {
+    // 可以添加基础URL
+    baseURL: process.env.NODE_ENV === 'production' ? 'https://bigwillow.gitlab.io/projectPortfolio' : 'http://localhost:3000',
+  },
 
-  // Content module configuration (https://go.nuxtjs.dev/config-content)
+  // Content 模块配置
   content: {},
 
-  // Build Configuration (https://go.nuxtjs.dev/config-build)
+  // 构建配置
   build: {
+    publicPath: '/_/',
+    extractCSS: true,
+    optimizeCSS: true,
+    
+    // 优化构建
+    extend(config, { isDev, isClient }) {
+      if (!isDev && isClient) {
+        // 生产环境优化
+        config.optimization.splitChunks.maxSize = 300000; // 300KB
+      }
+    }
+  },
+  
+  // 生成配置
+  generate: {
+    dir: 'dist', // 输出目录
+    fallback: '404.html', // 404页面
+    interval: 100, // 页面生成间隔
+  },
+  
+  // 静态资源配置
+  static: {
+    prefix: false
   }
 }
