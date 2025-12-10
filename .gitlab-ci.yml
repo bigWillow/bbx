@@ -4,8 +4,6 @@ image: node:16.20.2-alpine3.18  # 使用更稳定的 Node 16 版本
 pages:
   stage: deploy
   before_script:
-    - echo "当前 Node 版本: $(node --version)"
-    - echo "当前 npm 版本: $(npm --version)"
     - echo "清理 npm 缓存..."
     - npm cache clean --force
   script:
