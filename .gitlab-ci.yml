@@ -1,129 +1,19 @@
-# .gitlab-ci.yml
 image: node:18-alpine
 
-# 定义缓存
-cache:
-  key: ${CI_COMMIT_REF_SLUG}
-  paths:
-    - node_modules/
-    - .nuxt/
-    - .cache/
-  policy: pull-push
-
-# 定义阶段
-stages:
-  - install
-  - lint
-  - build
-  - deploy
-  - pages
-
-# 安装依赖
-install_dependencies:
-  stage: install
-  script:
-    - echo "开始安装依赖..."
-    - npm ci --cache .npm --prefer-offline
-    - echo "依赖安装完成"
-  artifacts:
+pages:
+  stage: deploy
+  cache:
     paths:
       - node_modules/
-    expire_in: 1 week
-  only:
-    - main
-  tags:
-    - docker
-
-# ESLint 检查（可选）
-lint_code:
-  stage: lint
   script:
-    - echo "运行代码检查..."
-    - npm run lint || echo "lint 失败，继续构建"
-  only:
-    - main
-  allow_failure: true
-  tags:
-    - docker
-
-# 构建项目
-build_project:
-  stage: build
-  variables:
-    NODE_ENV: "production"
-  script:
-    - echo "开始构建项目..."
+    - npm ci
     - npm run build
-    - echo "构建完成"
-  artifacts:
-    paths:
-      - .nuxt/
-      - dist/
-    expire_in: 1 week
-  only:
-    - main
-  tags:
-    - docker
-  dependencies:
-    - install_dependencies
-
-# 生成静态文件
-generate_static:
-  stage: build
-  variables:
-    NODE_ENV: "production"
-  script:
-    - echo "生成静态文件..."
     - npm run generate
-    - echo "静态文件生成完成"
-    
-    # 处理静态资源路径
-    - echo "处理静态资源路径..."
-    - cd dist
-    - find . -name "*.html" -type f -exec sed -i 's|="/_nuxt/|="./_nuxt/|g' {} +
-    - echo "路径处理完成"
-  artifacts:
-    paths:
-      - dist/
-    expire_in: 1 week
-  only:
-    - main
-  tags:
-    - docker
-  dependencies:
-    - install_dependencies
-
-# 部署到 GitLab Pages
-pages:
-  stage: pages
-  variables:
-    NODE_ENV: "production"
-  script:
-    - echo "部署到 GitLab Pages..."
-    
-    # 清理旧的 public 目录
-    - rm -rf public
-    
-    # 将生成的 dist 目录复制到 public
-    - cp -r dist public
-    
-    # 添加 .nojekyll 文件（防止 Jekyll 处理）
+    - mkdir -p public
+    - mv dist/* public/
     - touch public/.nojekyll
-    
-    # 创建 _文件解决 CORS
-    - echo "/*" > public/_headers
-    - echo "  Access-Control-Allow-Origin: *" >> public/_headers
-    - echo "  Access-Control-Allow-Methods: GET, OPTIONS" >> public/_headers
-    - echo "  Cache-Control: public, max-age=86400" >> public/_headers
-    
-    - echo "部署文件准备完成"
   artifacts:
     paths:
       - public
-    expire_in: 30 days
   only:
     - main
-  tags:
-    - docker
-  dependencies:
-    - generate_static
