@@ -14,8 +14,7 @@ cache:
 # 构建阶段
 build:
   stage: build
-  images:
-    name: node:14.18.1-alpine
+  image: node:14.18.1-alpine
   before_script:
     - echo "设置 npm 镜像..."
     - npm config set registry https://registry.npmmirror.com/
@@ -44,7 +43,7 @@ build:
 # 部署阶段
 deploy:
   stage: deploy
-  images: alpine:latest
+  image: alpine:latest
   dependencies:
     - build
   script:
