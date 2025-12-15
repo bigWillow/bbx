@@ -1,24 +1,25 @@
 # .gitlab-ci.yml
-# 使用 Node 14 的基础镜像（buster 基于 Debian 10，支持 Python 2）
+# 使用 Nuxt 2.14.6 + Node 14.18.1
 image: node:14-buster-slim
+stages:
+  - build
+  - deploy
 
-# 或者使用 Node 16 + Python 3（如果您的项目能在 Node 16 上运行）
-# image: node:16-buster-slim
+#缓存配置，加速构建
+cache:
+  paths:
+    - node_modules/
+    - .nuxt/
+    - dist/
 
-pages:
-  stage: deploy
+# 构建阶段
+build:
+  stage: build
+  images: node:14.18.1-alpine
   before_script:
-    # 更新系统包并安装编译依赖
-    - apt-get update
-    - apt-get install -y --no-install-recommends python2 make g++ gcc
-    # 如果没有 python2 包，尝试安装 python-is-python2 链接
-    - ln -sf /usr2 /usr/bin/python 2>/dev/null || true
-    - ln -sf /usr/bin/python3 /usr/bin/python 2>/dev/null || true
-    # 检查 Python 版本
-    - python --version 2>&1 || python3 --version
     - echo "设置 npm 镜像..."
     - npm config set registry https://registry.npmmirror.com/
-    - npm cache clean --force
+    - npm cache clean --force 
   script:
     - echo "安装依赖..."
     - npm install --no-optional
@@ -26,14 +27,34 @@ pages:
     - npm run build
     - echo "生成静态文件..."
     - npm run generate
-    - echo "准备部署目录..."
+    # 创建public日录用于GitLab Pages
     - mkdir -p public
     - cp -r dist/* public/
-    - touch public/.nojekyll
-    - echo "验证生成的文件..."
-    - ls -la public/
-artifacts:
+
+  artifacts:
+    paths:
+      - public/
+    expire_in: 1 hour
+  only:
+    - main
+
+
+
+    
+# 部署阶段
+deploy:
+  stage: deploy
+  images: alpine:latest
+  dependencies:
+    - build
+  script:
+    - echo "部署到服务器..."
+    # 在这里添加你的部署脚本，例如使用 rsync 或 scp 将 dist/ 目录上传到服务器
+    # - rsync -avz dist/ user@yourserver:/path/to/deploy/
+    - echo "部署完成！"
+  artifacts:
     paths:
       - public
-    only:
+    expire_in: 1 day
+  only:
     - main

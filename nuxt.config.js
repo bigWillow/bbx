@@ -4,7 +4,7 @@ export default {
   
   // 路由基础路径配置
   router: {
-    base: process.env.NODE_ENV === 'production' ? '/projectPortfolio/' : '/',
+    base: process.env.NODE_ENV === 'production' ? '/bbx/' : '/',
     trailingSlash: true, // 添加尾部斜杠，避免路径问题
   },
   
@@ -27,7 +27,7 @@ export default {
       { 
         rel: 'icon', 
         type: 'image/x-icon', 
-        href: process.env.NODE_ENV === 'production' ? '/projectPortfolio/favicon.ico' : '/favicon.ico' 
+        href: process.env.NODE_ENV === 'production' ? '/bbx/favicon.ico' : '/favicon.ico' 
       },
     ],
     script: [
@@ -68,7 +68,7 @@ export default {
   // Axios 配置
   axios: {
     // 可以添加基础URL
-    baseURL: process.env.NODE_ENV === 'production' ? 'https://bigwillow.gitlab.io/projectPortfolio' : 'http://localhost:3000',
+    baseURL: process.env.NODE_ENV === 'production' ? 'https://bigwillow.gitlab.io/bbx' : 'http://localhost:3000',
   },
 
   // Content 模块配置
