@@ -1,3 +1,13 @@
+<!--
+ * @Author: '孙忠祥' 'szx36962@163.com'
+ * @Date: 2025-12-12 09:21:01
+ * @LastEditors: fang
+ * @LastEditTime: 2025-12-12 15:49:05
+ * @FilePath: \bbx\components\appNav\components\appGroup.vue
+ * @Description: app分组组件
+ * szx
+-->
+
 <template>
   <transition
     name="custom-classes-transition"
@@ -11,7 +21,8 @@
         </div>
         <div class="bbx-app-group-body" >
             <template v-if="appGroupData.data">
-                <app-card v-for="(item,index) in appGroupData.data" :key="index" :app-card-data="item"></app-card>
+                <!-- <button @click="fn">按钮1</button> -->
+                <app-card v-for="(item,index) in appGroupData.data" :key="index" :app-card-data="item" @click="fn"></app-card>
             </template>
         </div>
     </div>
@@ -34,6 +45,11 @@
             appGroupData:{
                 type:Object,
                 default:{}
+            }
+        },
+        methods:{
+            fn(){
+                alert('点击了app卡片')
             }
         }
     }

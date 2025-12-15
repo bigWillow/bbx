@@ -1,6 +1,6 @@
 
 <template>
-  <div class="bbx-box" @click="handleClick">
+  <div class="bbx-box">
     <Header/>
     <Nuxt />
   </div>
@@ -28,38 +28,6 @@ export default {
   mounted(){
   },
   methods:{
-    handleClick(e){
-        var _tag = $(e.target)
-        if(_tag.is('.bbx-search-option-box')){
-          return false
-        }
-        var a = new Array("❤ Hello", "❤ 欢迎", "❤ 光临", "❤ 百宝箱");
-        var $i = $("<span/>").text(()=>{
-          var _text = (_tag.contents()[0] ? _tag.contents()[0].nodeValue : null) || _tag.val() || _tag.attr('data-hover') || a[this.a_idx]
-          return _text
-        });
-        this.a_idx = (this.a_idx + 1) % a.length;
-        var x = e.pageX,
-        y = e.pageY;
-        $i.css({
-            "z-index": 9999,
-            "top": y - 10,
-            "left": x,
-            "position": "absolute",
-            "font-weight": "bold",
-            // "color": "#ff6651"
-            "color": '#' + Math.random().toString(16).substr(2, 6).toUpperCase()
-        }).addClass('animate__animated animate__zoomIn');
-        $("body").append($i);
-        $i.animate({
-            "top": y - 200,
-            "opacity": 0
-        },
-        1500,
-        function() {
-            $i.remove();
-        });
-    },
     /* 创建在线依赖代码 */
     createDom(data){
       if(!data.enable){ return}
