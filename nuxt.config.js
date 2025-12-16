@@ -21,7 +21,7 @@ const platformConfig = {
   },
   cloudflare: {
     routerBase: '/',
-    publicPath: '/',
+    publicPath: '/_/',
     // 替换为你的 Cloudflare Pages 域名
     axiosBaseURL: 'https://423e7288.bbx-814.pages.dev',
     faviconHref: '/favicon.ico'
