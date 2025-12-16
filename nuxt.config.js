@@ -1,14 +1,47 @@
-export default {
-  // GitLab Pages 部署相关配置
-  target: 'static', // 静态站点模式
-  
-  // 路由基础路径配置
-  router: {
-    base: process.env.NODE_ENV === 'production' ? '/bbx/' : '/',
-    trailingSlash: true, // 添加尾部斜杠，避免路径问题
+// 先定义各平台的路径配置常量（便于维护）
+const platformConfig = {
+  default: {
+    routerBase: '/',
+    publicPath: '/_/',
+    axiosBaseURL: 'http://localhost:3000',
+    faviconHref: '/favicon.ico'
   },
-  
-  // 全局页面头部
+  github: {
+    // 替换为你的 GitHub 仓库名，比如仓库是 username/bbx，则填 /bbx/
+    routerBase: '/bbx/',
+    publicPath: '/bbx/_/',
+    axiosBaseURL: 'https://username.github.io/bbx',
+    faviconHref: '/bbx/favicon.ico'
+  },
+  gitlab: {
+    routerBase: '/bbx/',
+    publicPath: '/_/',
+    axiosBaseURL: 'https://bigwillow.gitlab.io/bbx',
+    faviconHref: '/bbx/favicon.ico'
+  },
+  cloudflare: {
+    routerBase: '/',
+    publicPath: '/',
+    // 替换为你的 Cloudflare Pages 域名
+    axiosBaseURL: 'https://423e7288.bbx-814.pages.dev',
+    faviconHref: '/favicon.ico'
+  }
+}
+
+// 获取当前部署平台（默认 fallback 到 default）
+const currentPlatform = process.env.DEPLOY_PLATFORM || 'default';
+const config = platformConfig[currentPlatform];
+
+export default {
+  target: 'static',
+
+  // 路由配置：动态适配各平台
+  router: {
+    base: config.routerBase,
+    trailingSlash: true
+  },
+
+  // 页面头部配置
   head: {
     title: '百宝箱',
     meta: [
@@ -24,24 +57,16 @@ export default {
       { name: '360-fullscreen', content: 'true' },
     ],
     link: [
-      { 
-        rel: 'icon', 
-        type: 'image/x-icon', 
-        href: process.env.NODE_ENV === 'production' ? '/bbx/favicon.ico' : '/favicon.ico' 
-      },
+      { rel: 'icon', type: 'image/x-icon', href: config.faviconHref },
     ],
     script: [
       { src: '//cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js' },
     ],
-    
-    // 添加 GitLab Pages 兼容的 meta
     __dangerouslyDisableSanitizers: ['script'],
   },
 
   // 全局 CSS
-  css: [
-    '~/assets/css/main.css'
-  ],
+  css: ['~/assets/css/main.css'],
 
   // 插件
   plugins: [
@@ -52,51 +77,36 @@ export default {
     '@/plugins/leantodoApi',
   ],
 
-  // 自动导入组件
   components: true,
-
-  // 构建模块
   buildModules: [],
+  modules: ['@nuxtjs/axios', '@nuxtjs/pwa', '@nuxt/content'],
 
-  // 模块
-  modules: [
-    '@nuxtjs/axios',
-    '@nuxtjs/pwa',
-    '@nuxt/content',
-  ],
-
-  // Axios 配置
+  // Axios 动态适配
   axios: {
-    // 可以添加基础URL
-    baseURL: process.env.NODE_ENV === 'production' ? 'https://bigwillow.gitlab.io/bbx' : 'http://localhost:3000',
+    baseURL: config.axiosBaseURL,
   },
 
-  // Content 模块配置
   content: {},
 
-  // 构建配置
+  // 构建配置：动态适配 publicPath
   build: {
-    publicPath: '/_/',
+    publicPath: config.publicPath,
     extractCSS: true,
     optimizeCSS: true,
-    
-    // 优化构建
     extend(config, { isDev, isClient }) {
       if (!isDev && isClient) {
-        // 生产环境优化
-        config.optimization.splitChunks.maxSize = 300000; // 300KB
+        config.optimization.splitChunks.maxSize = 300000;
       }
     }
   },
-  
+
   // 生成配置
   generate: {
-    dir: 'dist', // 输出目录
-    fallback: '404.html', // 404页面
-    interval: 100, // 页面生成间隔
+    dir: 'dist', // 所有平台默认输出到 dist（GitLab 后续手动 mv 到 public）
+    fallback: '404.html',
+    interval: 100,
   },
-  
-  // 静态资源配置
+
   static: {
     prefix: false
   }

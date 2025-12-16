@@ -1,21 +1,20 @@
 # .gitlab-ci.yml
 # 使用 Nuxt 2.14.6 + Node 14.18.1
-image: node:14-buster-slim
 stages:
   - build
-  - deploy
+  - pages  # 改为 pages 阶段（可选，但语义更清晰）
 
-#缓存配置，加速构建
+# 缓存配置，加速构建
 cache:
   paths:
     - node_modules/
     - .nuxt/
     - dist/
 
-# 构建阶段
+# 构建阶段（注入 GitLab 环境变量，适配路径）
 build:
   stage: build
-  images: node:14.18.1-alpine
+  image: node:14.18.1-alpine
   before_script:
     - echo "设置 npm 镜像..."
     - npm config set registry https://registry.npmmirror.com/
@@ -25,36 +24,29 @@ build:
     - npm install --no-optional
     - echo "构建项目..."
     - npm run build
-    - echo "生成静态文件..."
-    - npm run generate
-    # 创建public日录用于GitLab Pages
-    - mkdir -p public
-    - cp -r dist/* public/
-
+    - echo "生成 GitLab 适配的静态文件..."
+    # 核心修改：注入 DEPLOY_PLATFORM=gitlab 环境变量，让 nuxt.config.js 适配 GitLab 路径
+    - DEPLOY_PLATFORM=gitlab npm run generate  
+    - mkdir -p public    # 创建 Pages 要求的 public 目录
+    - cp -r dist/* public/  # 把静态文件复制到 public/（Pages 只能识别该目录）
   artifacts:
     paths:
-      - public/
+      - public/  # 构建产物输出到 public，供后续 pages 作业使用
     expire_in: 1 hour
   only:
     - main
 
-
-
-    
-# 部署阶段
-deploy:
-  stage: deploy
-  images: alpine:latest
+# 关键：Pages 专属作业（名称必须是 pages，否则 GitLab 不识别）
+pages:
+  stage: pages
+  image: alpine:latest
   dependencies:
-    - build
+    - build  # 依赖 build 作业的 public 产物
   script:
-    - echo "部署到服务器..."
-    # 在这里添加你的部署脚本，例如使用 rsync 或 scp 将 dist/ 目录上传到服务器
-    # - rsync -avz dist/ user@yourserver:/path/to/deploy/
-    - echo "部署完成！"
+    - echo "GitLab Pages 自动部署（无需额外脚本，GitLab 会自动处理）"
   artifacts:
     paths:
-      - public
+      - public/  # 必须输出 public 目录，作为 Pages 站点根目录
     expire_in: 1 day
   only:
-    - main
+    - main  # 只在 main 分支触发 Pages 部署

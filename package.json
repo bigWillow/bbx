@@ -6,6 +6,10 @@
     "dev": "nuxt",
     "build": "nuxt build",
     "start": "nuxt start",
+    "generate:default": "DEPLOY_PLATFORM=default nuxt generate",
+    "generate:github": "DEPLOY_PLATFORM=github nuxt generate",
+    "generate:gitlab": "DEPLOY_PLATFORM=gitlab nuxt generate",
+    "generate:cloudflare": "DEPLOY_PLATFORM=cloudflare nuxt generate",
     "generate": "nuxt generate",
     "lint": "eslint --ext .js,.vue --ignore-path .gitignore .",
     "preview": "nuxt preview"
