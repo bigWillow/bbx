@@ -19,19 +19,10 @@
 </template>
 
 <script>
-// import SquareCard from "~/components/squareCard";
-
-// import { Swiper, SwiperSlide } from 'vue-awesome-swiper'
-// import 'swiper/css/swiper.css'
 import AppNav from "~/components/appNav/index.vue";
-// import 'swiper/swiper-bundle.css'
-// import 'swiper/swiper.scss'
 
 export default {
   components: {
-    // Swiper,
-    // SwiperSlide,
-    // SquareCard,
     AppNav
   },
 

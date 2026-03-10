@@ -121,8 +121,97 @@ html {
   width: 100%;
   height: 100%;  
   overflow: hidden;
-  background: url(~assets/images/bbx-bg-0.jpg) 0 0 no-repeat rgba(0,0,0,0.8);
-  background-size: cover;
+  background: radial-gradient(ellipse at center, #0a192f 0%, #000a1f 100%);
+}
+
+.bbx-box::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 30%, rgba(118, 222, 239, 0.3) 0%, transparent 30%),
+    radial-gradient(circle at 80% 70%, rgba(118, 222, 239, 0.2) 0%, transparent 40%),
+    radial-gradient(circle at 40% 80%, rgba(118, 222, 239, 0.15) 0%, transparent 25%),
+    radial-gradient(circle at 70% 20%, rgba(118, 222, 239, 0.1) 0%, transparent 20%);
+  animation: 星云流动 20s ease-in-out infinite;
+  background-size: 200% 200%;
+}
+
+.bbx-box::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 90px 40px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 160px 120px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 220px 90px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 260px 150px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 320px 110px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 380px 170px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 420px 130px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 480px 190px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 520px 150px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 580px 210px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 620px 170px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 680px 230px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 720px 190px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 780px 250px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 820px 210px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 880px 270px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 920px 230px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 100px 200px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 150px 250px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 200px 180px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 250px 220px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 300px 160px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 350px 240px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 400px 190px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 450px 260px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 500px 210px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 550px 280px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 600px 230px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 650px 300px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 700px 250px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 750px 320px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 800px 270px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 850px 340px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 900px 290px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 950px 360px, #fff, rgba(0,0,0,0)),
+    radial-gradient(2px 2px at 1000px 310px, #fff, rgba(0,0,0,0)),
+    radial-gradient(1px 1px at 1050px 380px, #fff, rgba(0,0,0,0));
+  background-repeat: repeat;
+  background-size: 800px 800px;
+  animation: 星星闪烁 3s ease-in-out infinite alternate;
+}
+
+@keyframes 星云流动 {
+  0% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  100% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes 星星闪烁 {
+  0% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0.8;
+  }
 }
 
 

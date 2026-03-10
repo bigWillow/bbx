@@ -8,31 +8,158 @@
     <div class="bbx-header-seach">
       <bbx-search/>
     </div>
+    <div class="bbx-header-manage">
+      <Button type="primary" @click="handleManageClick">
+        {{ isAppManageRoute ? '去首页' : '管理' }}
+      </Button>
+    </div>
     <bbx-tabs></bbx-tabs>
+    
+    <!-- 密码输入弹窗 -->
+    <Modal v-model="passwordModalVisible" title="请输入管理密码" width="400">
+      <Form :model="passwordForm" :rules="passwordRules" ref="passwordForm">
+        <FormItem label="密码" prop="password">
+          <Input type="password" v-model="passwordForm.password" placeholder="请输入密码" />
+        </FormItem>
+      </Form>
+      <div slot="footer">
+        <Button @click="passwordModalVisible = false">取消</Button>
+        <Button type="primary" @click="verifyPassword">确定</Button>
+      </div>
+    </Modal>
   </header>
 </template>
 
 <script>
 import bbxSearch from './components/search'
 import bbxTabs from './components/tabs'
+import { Modal, Form, FormItem, Input, Button } from 'view-design'
+import 'view-design/dist/styles/iview.css'
+
 export default {
   name: "",
   components:{
     bbxSearch,
-    bbxTabs
+    bbxTabs,
+    Modal,
+    Form,
+    FormItem,
+    Input,
+    Button
   },
   data() {
-    return {};
+    return {
+      passwordModalVisible: false,
+      passwordForm: {
+        password: ''
+      },
+      passwordRules: {
+        password: [
+          { required: true, message: '请输入密码', trigger: 'blur' }
+        ]
+      }
+    };
   },
+  computed: {
+    isAppManageRoute() {
+      // 只在浏览器环境中判断
+      if (process.client) {
+        return window.location.pathname === '/appManage/';
+      }
+      return false;
+    }
+  },
+  methods: {
+    handleManageClick() {
+      if (this.isAppManageRoute) {
+        // 当前在应用管理页面，跳转到首页
+        console.log('跳转到首页');
+        window.location.href = '/';
+      } else {
+        // 当前在首页，显示管理按钮逻辑
+        this.showPasswordModal();
+      }
+    },
+    showPasswordModal() {
+      // 只在浏览器环境中检查认证状态
+      if (process.client) {
+        // 检查是否已经验证过
+        const todayKey = 'auth_pw';
+        
+        console.log('检查认证状态，键:', todayKey);
+        const authStatus = localStorage.getItem(todayKey);
+        console.log('认证状态:', authStatus);
+        if (authStatus === 'true') {
+          // 已经验证过，直接跳转
+          console.log('认证通过，直接跳转');
+          window.open('/appManage/', '_blank');
+        } else {
+          // 未验证过，显示密码输入框
+          console.log('认证未通过，显示密码输入框');
+          this.passwordModalVisible = true;
+        }
+      }
+    },
+    verifyPassword() {
+      this.$refs.passwordForm.validate(valid => {
+        if (valid) {
+          // 获取今日日期，格式为YYYYMMDD
+          const today = new Date();
+          const year = today.getFullYear();
+          const month = String(today.getMonth() + 1).padStart(2, '0');
+          const day = String(today.getDate()).padStart(2, '0');
+          const todayPassword = `${year}${month}${day}`;
+          const todayKey = `auth_pw`;
+          
+          console.log('输入的密码:', this.passwordForm.password);
+          console.log('正确的密码:', todayPassword);
+          console.log('localStorage键:', todayKey);
+          
+          if (this.passwordForm.password === todayPassword) {
+            // 密码正确，设置认证状态并缓存
+            if (process.client) {
+              localStorage.setItem(todayKey, 'true');
+              console.log('已设置localStorage:', todayKey);
+            }
+            // 跳转到应用管理页面
+            console.log('密码正确，跳转到应用管理页面');
+            window.open('/appManage/', '_blank');
+            this.passwordModalVisible = false;
+          } else {
+            // 密码错误，提示用户
+            console.log('密码错误');
+            this.$Message.error('今日动态密码错误，请核实');
+          }
+        } else {
+          this.$Message.error('请输入密码');
+        }
+      });
+    }
+  }
 };
 </script>
 
 <style scoped>
 .bbx-header {
+  position: relative;
+  z-index: 10;
   padding: 3px 8px;
-  background-color: #1fc8db50;
+  /* background-color: #1fc8db50; */
   background-image: linear-gradient(141deg,#7bdfb460 0%, #1fc8db60 51%,#2cb5e860 75%);
-  box-shadow:4px 6px 10px rgba(4,3,7,0.40), inset 0px -15px 20px -15px rgba(0,0,0,0.4), inset 0px 15px 20px 15px rgba(255,255,255,0.4)
+  box-shadow:4px 6px 10px rgba(4,3,7,0.40), inset 0px -15px 20px -15px rgba(0,0,0,0.4), inset 0px 15px 20px 15px rgba(255,255,255,0.4);
+}
+
+.bbx-header-manage {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+
+@media (min-width: 768px) {
+  .bbx-header-manage {
+    top: 15px;
+    right: 20px;
+  }
 }
 .bbx-header-logo-box {
   display: inline-block;

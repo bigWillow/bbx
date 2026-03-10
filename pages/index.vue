@@ -1,18 +1,15 @@
 <template>
   <div class="bbx-content">
     <nav-page></nav-page>
-    <!-- <ce-shi></ce-shi> -->
   </div>
 </template>
 
 <script>
 import NavPage from "./navList/navPage";
-import CeShi from "./navList/ceshi";
 
 export default {
   components: {
-    NavPage,
-    CeShi
+    NavPage
   },
   data() {
     return {

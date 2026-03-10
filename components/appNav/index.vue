@@ -9,12 +9,6 @@
 -->
 
 <template>
-    <!-- <div class="bbx-app-grid">
-        <template v-if="navData.data">
-            <app-group v-for="(item,index) in navData.data" :key="index" :app-group-data="item"></app-group>
-        </template>
-    </div> -->
-
     <overlay-scrollbars
         class="bbx-app-grid"
         :options="{ scrollbars: { autoHide: 'leave' } }" 
@@ -35,15 +29,6 @@ import AppGroup from './components/appGroup'
         name: '',
         data() {
             return {
-                swiperOption: {
-                    direction: 'vertical',
-                    slidesPerView: 'auto',
-                    freeMode: true,
-                    scrollbar: {
-                        el: '.swiper-scrollbar'
-                    },
-                    mousewheel: true
-                }
             }
         },
         props:{

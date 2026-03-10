@@ -23,6 +23,7 @@
                     ><span>{{ item.name }}</span></a
                     >
                 </li>
+
             </ul>
         </transition>
     <div class="bbx-tabs-next"></div>
