@@ -21,7 +21,7 @@
     "ant-design-vue": "^1.6.5",
     "core-js": "^3.6.5",
     "leancloud-storage": "^4.9.0",
-    "nuxt": "^2.14.6",
+    "nuxt": "^4.4.4",
     "overlayscrollbars": "^1.13.1",
     "overlayscrollbars-vue": "^0.2.2",
     "swiper": "^5.4.5",
